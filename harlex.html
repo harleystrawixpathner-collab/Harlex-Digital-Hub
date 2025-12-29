@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harlex Digital Hub | Global Digital Solutions</title>
+
+<style>
+:root{
+--bg:#0b1020;
+--text:#e5e7eb;
+--muted:#9aa5b1;
+--accent:#00f5ff;
+--accent2:#8b5cf6;
+--card:#111827;
+--border:#1f2937;
+}
+
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Segoe UI,system-ui,sans-serif;
+background:linear-gradient(180deg,#070b18,#0b1020);
+color:var(--text);
+scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+position:sticky;
+top:0;
+z-index:1000;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:1rem 2rem;
+background:rgba(7,11,24,.85);
+backdrop-filter:blur(10px);
+border-bottom:1px solid var(--border);
+}
+.logo{color:var(--accent);font-size:1.6rem;font-weight:700}
+nav a{
+color:var(--muted);
+text-decoration:none;
+margin:0 .9rem;
+}
+nav a:hover{color:var(--accent)}
+
+/* CTA BUTTON */
+.cta-button{
+display:inline-block;
+padding:.9rem 1.2rem;
+border-radius:12px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+color:#021018;
+font-weight:800;
+text-decoration:none;
+box-shadow:0 6px 20px rgba(139,92,246,.15);
+}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.about-grid img{width:100%;border-radius:14px;object-fit:cover;border:1px solid var(--border)}
+.about-grid p{color:var(--muted);line-height:1.6}
+
+/* TEAM CARDS (used in About) */
+.team-cards{display:flex;gap:1rem;flex-wrap:wrap}
+.team-cards .member{background:linear-gradient(180deg,#071025,#0b1220);padding:1rem;border-radius:12px;border:1px solid var(--border);flex:1 1 140px;min-width:120px;text-align:center}
+.team-cards .member h4{margin:.6rem 0 0;color:var(--accent);font-size:1rem}
+.team-cards .member p{margin:0;color:var(--muted);font-size:.9rem}
+.team-cards .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:inline-flex;align-items:center;justify-content:center;color:#021018;font-weight:900;font-size:1rem}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.6rem}
+.service-card{background:linear-gradient(180deg,#0f1724,#071025);padding:1.3rem;border-radius:14px;border:1px solid var(--border)}
+.service-card h4{margin:0 0 .5rem;color:var(--accent)}
+.service-card p{color:var(--muted);font-size:.95rem}
+
+/* PROJECTS HERO */
+.projects-hero{background:linear-gradient(180deg,rgba(139,92,246,.06),transparent);padding:2.2rem;border-radius:12px;margin-bottom:2rem;text-align:center}
+.projects-hero h3{margin:.2rem 0;color:var(--accent)}
+.projects-hero p{color:var(--muted);max-width:880px;margin:auto}
+
+/* HERO */
+.hero{
+min-height:95vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:2rem;
+background:
+radial-gradient(circle at top,rgba(139,92,246,.18),transparent 45%),
+radial-gradient(circle at bottom,rgba(0,245,255,.15),transparent 45%);
+}
+
+/* GLOWING BRAND */
+.brand-glow{
+font-size:clamp(3rem,6vw,4.5rem);
+font-weight:900;
+letter-spacing:2px;
+color:var(--accent);
+text-shadow:
+0 0 10px rgba(0,245,255,.6),
+0 0 25px rgba(0,245,255,.7),
+0 0 45px rgba(139,92,246,.6);
+animation:pulseGlow 3s ease-in-out infinite;
+margin-bottom:1rem;
+}
+
+@keyframes pulseGlow{
+0%,100%{
+text-shadow:
+0 0 10px rgba(0,245,255,.6),
+0 0 25px rgba(0,245,255,.7),
+0 0 45px rgba(139,92,246,.6);
+}
+50%{
+text-shadow:
+0 0 20px rgba(0,245,255,.9),
+0 0 40px rgba(139,92,246,.9),
+0 0 70px rgba(0,245,255,.8);
+}
+}
+
+.hero p{
+max-width:760px;
+color:var(--muted);
+font-size:1.1rem;
+}
+
+/* NEON SEARCH */
+.search-bar{margin-top:2.5rem}
+.search-bar input{
+width:360px;
+max-width:90vw;
+padding:.95rem 1.2rem;
+border-radius:14px;
+background:transparent;
+border:2px solid var(--accent);
+color:var(--accent);
+box-shadow:0 0 20px rgba(0,245,255,.7);
+outline:none;
+}
+.search-bar input::placeholder{color:rgba(0,245,255,.7)}
+
+/* SECTIONS */
+section{
+padding:4.5rem 2rem;
+max-width:1200px;
+margin:auto;
+}
+section h2{
+text-align:center;
+font-size:2.3rem;
+margin-bottom:2.5rem;
+}
+
+/* PORTFOLIO */
+.portfolio{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:2rem;
+}
+.project{
+background:linear-gradient(180deg,#111827,#0b1225);
+border:1px solid var(--border);
+border-radius:18px;
+overflow:hidden;
+transition:.35s;
+}
+.project:hover{
+transform:translateY(-6px);
+box-shadow:0 0 30px rgba(139,92,246,.35);
+}
+.project img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+.project div{
+padding:1.4rem;
+}
+.project h3{
+margin-top:0;
+color:var(--accent);
+}
+.project p{
+color:var(--muted);
+font-size:.95rem;
+}
+
+/* CONTACT */
+.contact-wrap{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:3rem;
+}
+.contact-form{
+display:flex;
+flex-direction:column;
+gap:1rem;
+}
+.contact-form input,
+.contact-form textarea,
+.contact-form select{
+padding:.9rem;
+border-radius:14px;
+border:1px solid var(--border);
+background:var(--card);
+color:var(--text);
+}
+.contact-form button{
+padding:1rem;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+font-weight:800;
+cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:2.5rem 1.5rem;
+background:#070b18;
+border-top:1px solid var(--border);
+color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Harlex</div>
+<nav>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="brand-glow">HARLEX DIGITAL HUB</div>
+<p>
+Global digital solutions for businesses, brands, and creators.
+We design, translate, optimize, and secure digital experiences worldwide.
+</p>
+
+<div class="search-bar">
+<input type="text" placeholder="Search services, solutions, or keywords…">
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+<h2>About Me</h2>
+<div class="about-grid">
+<div class="team-cards" aria-hidden="false">
+<div class="member">
+<div class="avatar">HD</div>
+<h4>Harlex D.</h4>
+<p>Founder & Lead</p>
+</div>
+<div class="member">
+<div class="avatar">AS</div>
+<h4>Ani S.</h4>
+<p>Senior Developer</p>
+</div>
+<div class="member">
+<div class="avatar">MK</div>
+<h4>Mo K.</h4>
+<p>Design Lead</p>
+</div>
+</div>
+<div>
+<p>
+We are Harlex — a distributed team focused on building, translating, and securing web experiences that help organizations grow. Our combined skills across design, development, localization, SEO, and security allow us to deliver end-to-end digital solutions.
+</p>
+<p>
+Want to work with our team? Click the button below to start a conversation.
+</p>
+<a class="cta-button" href="#contact">Contact The Team</a>
+</div>
+</div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services">
+<h2>Services</h2>
+<div class="services-grid">
+<div class="service-card">
+<h4>Website Design / Redesign</h4>
+<p>Creative UI/UX, responsive builds, and performance-first frontends.</p>
+</div>
+<div class="service-card">
+<h4>Translation & Localization</h4>
+<p>Accurate, culturally-appropriate translations for global expansion.</p>
+</div>
+<div class="service-card">
+<h4>SEO & Optimization</h4>
+<p>Speed improvements, on-page SEO, and conversion rate optimization.</p>
+</div>
+<div class="service-card">
+<h4>Malware Removal & Security</h4>
+<p>Incident response, cleanup, and long-term security hardening.</p>
+</div>
+</div>
+
+<div style="text-align:center;margin-top:1.5rem;">
+<a class="cta-button" href="#contact">Start a Project</a>
+</div>
+</section>
+
+<!-- PROJECTS HERO -->
+<section class="projects-hero" aria-hidden="false">
+<h3>Completed Projects</h3>
+<p>Past work spans redesigns, localization rollouts, e-commerce performance improvements, and comprehensive security cleanups. Below are a few highlighted projects — reach out if you'd like to build something similar.</p>
+<div style="margin-top:1rem;"><a class="cta-button" href="#contact">Discuss a Similar Project</a></div>
+</section>
+
+<!-- PORTFOLIO SECTION -->
+<section id="portfolio">
+<h2>Completed Projects</h2>
+
+<div class="portfolio">
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200" alt="">
+<div>
+<h3>Corporate Website Redesign</h3>
+<p>Modern UI/UX redesign for a global consulting firm with SEO optimization.</p>
+</div>
+</div>
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200" alt="">
+<div>
+<h3>E-commerce Store Optimization</h3>
+<p>Speed optimization, visual cleanup, and conversion improvements.</p>
+</div>
+</div>
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?q=80&w=1200" alt="">
+<div>
+<h3>Multilingual Website Translation</h3>
+<p>Professional localization for international market expansion.</p>
+</div>
+</div>
+
+<div class="project">
+<img src="https://images.unsplash.com/photo-1600267165477-6d4cc741b379?q=80&w=1200" alt="">
+<div>
+<h3>Security Cleanup & Malware Removal</h3>
+<p>Full malware detection, cleanup, and long-term protection.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Start Your Project</h2>
+
+<div class="contact-wrap">
+
+<form class="contact-form"
+action="https://api.webformservice.com/submit"
+method="POST">
+
+<!-- ACCESS KEY PLACEHOLDER -->
+<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+
+<input type="text" name="name" placeholder="Full Name" required>
+<input type="email" name="email" placeholder="Email Address" required>
+
+<select name="service" required>
+<option value="">Select a Service</option>
+<option>Website Design / Redesign</option>
+<option>Translation & Localization</option>
+<option>SEO & Optimization</option>
+<option>Malware Removal & Bug Fixing</option>
+<option>Consultation</option>
+</select>
+
+<textarea name="message" rows="5" placeholder="Describe your project…" required></textarea>
+<button type="submit">Submit Request</button>
+</form>
+
+<div>
+<p><strong>Global Availability</strong></p>
+<p>We serve clients worldwide and respond within 24 hours.</p>
+<p><strong>Email:</strong> harleystrawixpartner005@gmail.com</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2025 HARLEX DIGITAL HUB — Global Digital Services</p>
+</footer>
+
+</body>
+</html>
